@@ -1,0 +1,58 @@
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: opsinsight-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: opsinsight
+      POSTGRES_USER: opsinsight
+      POSTGRES_PASSWORD: opsinsight_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opsinsight"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: opsinsight-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: opsinsight
+      DATABASE_USER: opsinsight
+      DATABASE_PASSWORD: opsinsight_dev_password
+      API_PORT: 3000
+      NODE_ENV: production
+      DEMO_MODE: "true"
+      CORS_ORIGIN: http://localhost:4200
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_PROVIDER: gemini
+    ports:
+      - "3000:3000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: opsinsight-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+
+volumes:
+  pgdata:

@@ -1,0 +1,115 @@
+/**
+ * OpsInsight AI — Shared Enums
+ *
+ * All status values, categories, and classification enums
+ * used across frontend and backend.
+ */
+
+export enum DeviationSeverity {
+  CRITICAL = 'CRITICAL',
+  MAJOR = 'MAJOR',
+  MINOR = 'MINOR',
+}
+
+export enum DeviationStatus {
+  OPEN = 'OPEN',
+  UNDER_INVESTIGATION = 'UNDER_INVESTIGATION',
+  PENDING_REVIEW = 'PENDING_REVIEW',
+  CLOSED = 'CLOSED',
+}
+
+export enum ReviewAction {
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  REVISION_REQUESTED = 'REVISION_REQUESTED',
+}
+
+export enum AnalysisStatus {
+  PENDING = 'PENDING',
+  PLANNING = 'PLANNING',
+  EXECUTING = 'EXECUTING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+  REVIEWED = 'REVIEWED',
+}
+
+export enum AuditEventType {
+  ANALYSIS_REQUESTED = 'ANALYSIS_REQUESTED',
+  ANALYSIS_PLAN_CREATED = 'ANALYSIS_PLAN_CREATED',
+  TOOL_CALLED = 'TOOL_CALLED',
+  BRIEF_GENERATED = 'BRIEF_GENERATED',
+  VALIDATION_PASSED = 'VALIDATION_PASSED',
+  VALIDATION_FAILED = 'VALIDATION_FAILED',
+  REVIEW_SUBMITTED = 'REVIEW_SUBMITTED',
+  REVIEW_APPROVED = 'REVIEW_APPROVED',
+  REVIEW_REJECTED = 'REVIEW_REJECTED',
+  REVISION_REQUESTED = 'REVISION_REQUESTED',
+  DEMO_RESET = 'DEMO_RESET',
+  FALLBACK_MODE_ACTIVATED = 'FALLBACK_MODE_ACTIVATED',
+}
+
+export enum DefectCategory {
+  POROSITY = 'POROSITY',
+  DIMENSIONAL = 'DIMENSIONAL',
+  SURFACE_FINISH = 'SURFACE_FINISH',
+  MECHANICAL_PROPERTIES = 'MECHANICAL_PROPERTIES',
+  CONTAMINATION = 'CONTAMINATION',
+  CRACKING = 'CRACKING',
+  DELAMINATION = 'DELAMINATION',
+  OTHER = 'OTHER',
+}
+
+export enum QualityTestResult {
+  PASS = 'PASS',
+  FAIL = 'FAIL',
+  CONDITIONAL = 'CONDITIONAL',
+}
+
+export enum MaintenanceType {
+  PREVENTIVE = 'PREVENTIVE',
+  CORRECTIVE = 'CORRECTIVE',
+  CALIBRATION = 'CALIBRATION',
+}
+
+export enum MaintenanceStatus {
+  SCHEDULED = 'SCHEDULED',
+  COMPLETED = 'COMPLETED',
+  OVERDUE = 'OVERDUE',
+  IN_PROGRESS = 'IN_PROGRESS',
+}
+
+export enum ProductionRunStatus {
+  COMPLETED = 'COMPLETED',
+  IN_PROGRESS = 'IN_PROGRESS',
+  ABORTED = 'ABORTED',
+}
+
+export enum UseCaseRecommendation {
+  DISCOVER = 'DISCOVER',
+  PROTOTYPE = 'PROTOTYPE',
+  VALIDATE = 'VALIDATE',
+  HOLD = 'HOLD',
+  REJECT = 'REJECT',
+}
+
+export enum UseCaseStatus {
+  DRAFT = 'DRAFT',
+  SUBMITTED = 'SUBMITTED',
+  SCORED = 'SCORED',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
+
+export enum AIProvider {
+  GEMINI = 'gemini',
+  OPENAI = 'openai',
+  CLAUDE = 'claude',
+  MOCK = 'mock',
+  DEMO_FALLBACK = 'demo_fallback',
+}
+
+export enum Shift {
+  DAY = 'DAY',
+  EVENING = 'EVENING',
+  NIGHT = 'NIGHT',
+}

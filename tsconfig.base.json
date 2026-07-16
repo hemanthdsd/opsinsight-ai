@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "strict": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@opsinsight/contracts": ["packages/contracts/dist"],
+      "@opsinsight/contracts/*": ["packages/contracts/dist/*"],
+      "@opsinsight/analytics": ["packages/analytics/dist"],
+      "@opsinsight/analytics/*": ["packages/analytics/dist/*"],
+      "@opsinsight/ai-core": ["packages/ai-core/dist"],
+      "@opsinsight/ai-core/*": ["packages/ai-core/dist/*"],
+      "@opsinsight/synthetic-data": ["packages/synthetic-data/dist"],
+      "@opsinsight/synthetic-data/*": ["packages/synthetic-data/dist/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".angular"]
+}

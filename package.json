@@ -1,0 +1,39 @@
+{
+  "name": "opsinsight-ai",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Sai Durga Hemanth Davuloori",
+  "description": "OpsInsight AI — AI-Assisted Manufacturing Deviation and Yield Intelligence Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:api": "npm run build -w apps/api",
+    "build:web": "npm run build -w apps/web",
+    "dev:api": "npm run start:dev -w apps/api",
+    "dev:web": "npm run start -w @opsinsight/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:api": "npm run test -w apps/api",
+    "test:analytics": "npm run test -w packages/analytics",
+    "test:e2e": "npm run test:e2e -w apps/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,js,json,html,css,scss}\"",
+    "format:check": "prettier --check \"**/*.{ts,js,json,html,css,scss}\"",
+    "typecheck": "tsc --noEmit -p tsconfig.base.json",
+    "db:migrate": "npm run migration:run -w apps/api",
+    "db:seed": "ts-node scripts/seed.ts",
+    "db:reset-demo": "ts-node scripts/reset-demo.ts",
+    "eval": "ts-node scripts/run-evals.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "prettier": "^3.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
