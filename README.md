@@ -58,4 +58,4 @@ OpsInsight AI is an AI-assisted manufacturing deviation and yield intelligence p
 
 **Sai Durga Hemanth Davuloori**  
 Contact: +353 892086682  
-GitHub: [hemanthdavuloori](https://github.com/hemanthdavuloori)
+GitHub: [hemanthdsd](https://github.com/hemanthdsd)

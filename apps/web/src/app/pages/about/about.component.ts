@@ -118,7 +118,7 @@ import { CommonModule } from '@angular/common';
       <div class="card">
         <div class="card-body" style="text-align: center; padding: 32px;">
           <p style="color: var(--text-secondary);">
-            Repository: <a href="https://github.com/hemanthdavuloori/opsinsight-ai">GitHub</a><br>
+            Repository: <a href="https://github.com/hemanthdsd/opsinsight-ai">GitHub</a><br>
             Name: Sai Durga Hemanth Davuloori<br>
             Contact: +353 892086682
           </p>
